@@ -1,0 +1,78 @@
+# Assumptions and Decisions
+
+Working title: **Clubhouse**, an original, text-first, single-player football club management simulator for Windows.
+
+This file records the assumptions behind the design and lists which decisions are cheap or expensive to reverse. When a decision changes, update this file in the same commit.
+
+## Football rules assumptions
+
+| Area | Assumption (default) | Configurable? |
+|---|---|---|
+| Points | Win 3, draw 1, loss 0 | Yes, per competition |
+| Tie-breakers | Points, goal difference, goals scored, head-to-head points, head-to-head away goals, then a deterministic drawing of lots (seeded) | Yes, ordered list per competition |
+| Match length | 90 minutes plus simulated stoppage time. League games have no extra time or penalties | Cup rules arrive later |
+| Squad registration | Unlimited first-team squad in M1. Match-day squad of 11 starters and 7 substitutes. Up to 5 substitutions in 3 windows (half-time does not count as a window) | Yes |
+| Cards | Two yellows make a red. A straight red is a 1-match ban (3 for violent conduct). 5 league yellows give a 1-match ban; the yellow count resets at season end | Yes |
+| Bans | Served in the same competition's fixtures in date order | Yes |
+| Transfer windows | Summer (season start to day 62) and winter (a 31-day window in mid-season). Free agents can sign at any time | Yes |
+| Season | About 46 rounds for 24-club divisions. Starts early August and ends in early May | Yes |
+| Contracts | End on 30 June of the final season. Players over 24 leave freely when their contract ends; no compensation model in M1 | — |
+| Promotion / relegation | Fixed slots per division boundary (see [[League Format and Board Oversight|League-Format-and-Board-Oversight]]). Play-offs come later | Yes |
+
+## User experience assumptions
+
+- The player is the **manager / director of football hybrid**. They run the club within a budget set by the board, but they do not own it.
+- **Text-first**: inbox, tables, reports, live text commentary. No 2D/3D match view, illustrations or animation in the first release.
+- **Keyboard- and mouse-friendly** desktop layout:
+  - left navigation rail, central content, right context panel
+  - a single **Continue** button advances time and stops on anything that needs a decision
+- **Delegation is a first-class mode**, not a fallback. Every department has a delegate, an approval limit and an "ask me / tell me / don't tell me" setting.
+- Time only moves when the player presses Continue. There is no real-time clock outside matches.
+- The UI uses English only at first. All strings go through a resource layer so the game can be localised later.
+
+## Technology decisions
+
+| Decision | Choice | Reversal cost |
+|---|---|---|
+| Language/runtime of simulation core | **C# on .NET 10 LTS**, x64 | **High.** It is the whole game |
+| Live state vs storage | **In-memory domain model** for hot state. **SQLite** stores saves and cold history | **High.** Changes every system's access pattern |
+| ID scheme | **Typed 32-bit integer IDs per entity kind**, never reused within a world. Starting-database entities keep their source IDs | **High.** Saves, logs, mods and imports all depend on it |
+| Determinism contract | Own PRNG (xoshiro256\*\*), separate streams per subsystem with seeds derived from (world seed, date, purpose, entity), ordered collections only, and no wall-clock or thread-timing input | **High.** Bug reproduction depends on it |
+| Calendar granularity | **One-day tick**. Matches are simulated minute by minute inside a day | **High** |
+| Idempotent scheduled operations | Every money or world-changing batch job is keyed by `(operation kind, date, scope)` and recorded in a ledger | **High.** Required for safe rollover |
+| Save format | One SQLite file per save slot, written to `*.tmp` and swapped in atomically, with schema versioned in `PRAGMA user_version` | **Medium** |
+| Desktop UI framework | **Avalonia 11**, MVVM with CommunityToolkit.Mvvm. ViewModels have no UI-framework types | **Low–Medium.** Only views would change |
+| Data access | `Microsoft.Data.Sqlite` with hand-written SQL, no ORM | **Low** |
+| Tests | xUnit. Acceptance tests run against the headless core | **Low** |
+
+### Alternatives considered
+
+- **WPF**: equally capable on Windows, but Windows-only and harder to drive in headless UI tests. Avalonia's XAML/MVVM model is close enough that we could switch back.
+- **SQLite as live state** (query on demand during simulation): simpler to persist, but 10–100× slower in the match and AI loops, and it makes determinism depend on query plans. Rejected.
+- **Rust + Tauri**: faster in raw terms, but needs two languages and slows iteration on game rules.
+- **Electron**: high memory baseline, which conflicts with the memory targets.
+- **Game engines**: no benefit for a UI made of tables and text.
+
+## Scale assumption (important)
+
+The first release ships one nation with three divisions, but the game must grow to a **modern-scale world**: dozens of nations, thousands of clubs, and 300k+ people (players and staff) with detailed attributes and history. These rules apply from day one:
+
+1. **Tiered simulation detail.** Each competition runs at a *detail level*:
+   - **Full**: full match engine and full AI.
+   - **Light**: a fast statistical result model, simplified AI and aggregated stats.
+   - **Dormant**: people age and contracts expire; no fixtures.
+
+   The player chooses which nations run at Full when starting a career, as in the genre's classics.
+2. **Hot/cold split.**
+   - Hot (in RAM): current people, contracts, clubs, current-season fixtures and tables.
+   - Cold (in SQLite): finished seasons, match events older than the current season, career history, transfer history.
+
+   The UI reads cold data through query services.
+3. **Compact storage.** Attributes are stored as `byte` (1–20). Collections are indexed by ID in arrays, not dictionaries, on hot paths.
+4. **Incremental saves (M3+).** Entities carry a dirty flag, so a save writes only changed rows into a copy of the previous slot. M1 writes full snapshots because they are small at three-division scale.
+5. **Virtualised UI grids everywhere.** Player search has to cope with 300k rows.
+6. **Benchmarks include a large-world scenario** (see [[Architecture and Database|Architecture-and-Database]]), so a regression appears early.
+
+## Flagged before implementing
+
+These are the expensive-to-reverse decisions above: language, in-memory/SQLite split, ID scheme, determinism contract, daily tick, and operation ledger. They are adopted for slice 1. Any change after M1 needs a save-migration plan.
