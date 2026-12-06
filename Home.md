@@ -23,5 +23,5 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 | Milestone | State |
 |---|---|
 | Design | Drafted |
-| S1: core simulation slice (headless) | In progress |
+| S1: core simulation slice (headless) | Done: 24/24 tests and 20-season benchmark pass ([[results|First-Implementation-Slice]]), branch `feature/s1-core-simulation` |
 | S1b / S1c / S2 / S3 | Not started |

@@ -62,6 +62,71 @@ Acceptance tests covered in S1:
 - AC-26 (determinism, seed level, without saves yet)
 - AC-28 (20-season plausibility)
 
-## Results
+## Results (verified 2026-12-06)
 
-*Filled in after the slice is verified. See the bottom of this page.*
+Code is on branch `feature/s1-core-simulation`, commit `5dd38f4`.
+
+Verified on the development machine: Ryzen 7 5700X, 64 GB, Windows 11, .NET SDK 10.0.404, Release build.
+
+### Tests
+
+**24 of 24 pass** (`dotnet test -c Release`, about 6 s).
+
+| Group | Tests |
+|---|---|
+| Random-number generator | Determinism, independence of streams, uniformity |
+| Fixtures | Complete double round-robin for 20 and 24 clubs, one game per club per round, dates in order and inside the season, deterministic |
+| League table | Points/GD/GF ordering, head-to-head on a hand-checked scenario, stable drawing of lots |
+| Match engine | Same seed gives the same events; score, stats and commentary agree over 50 matches; goal rate plausible; high pressing gives more shots and fouls and lower end fitness; live substitution at half-time; violent conduct, second-yellow and five-yellow bans |
+| Acceptance criteria | AC-01, AC-02, AC-03 (rollover re-run: identical hash, no duplicate payments, fixtures or movements), AC-03b (one wage run per club per month), AC-04, AC-05, AC-06, AC-26 (parallel and serial simulation give identical daily hashes), AC-28 (20 seasons, no plausibility problems) |
+
+### Determinism
+
+`simulate --seasons 3 --seed 42` gives world hash `098E5F64183CE512` on repeated runs.
+
+### Benchmark
+
+`benchmark --seasons 20 --seed 1`:
+
+| Metric | Measured (dev machine) | ×2.5 reference estimate | Target (reference) |
+|---|---|---|---|
+| Match, instant, serial | 0.27–0.36 ms | ~0.9 ms | ≤ 5 ms ✅ |
+| Non-match day | avg 0.23 ms, p95 0.41 ms | ~1 ms | ≤ 30 ms ✅ |
+| Match day (full round, parallel) | avg 1.9 ms, p95 5.2 ms | ~13 ms | — |
+| Week | avg 3.1 ms, p95 9.5 ms | ~24 ms | ≤ 300 ms ✅ |
+| Season | avg 0.17 s, max 0.32 s | ~0.8 s | ≤ 10 s ✅ |
+| 20 seasons | 4.1 s | ~10 s | — |
+| Peak working set | 119 MB | — | ≤ 400 MB ✅ |
+| Save/load, save size | not measured (S2) | — | — |
+
+### 20-season plausibility
+
+| Check | Result |
+|---|---|
+| Division sizes | Constant |
+| Fixture lists | Complete every season |
+| Squads | Between 24 and 29 players |
+| Player population | 1,768 → 1,856 (+5%) |
+| Goals per game | 2.3–2.8 |
+| Clubs in debt | None beyond the limit |
+| Managers | Every club has one |
+
+### Problems found and fixed during verification
+
+- **Rollover skipped without listeners.** The season rollover ran only when something subscribed to the event. `?.Invoke(Run())` skips evaluating its argument when there are no subscribers. It now always runs, and the acceptance tests caught it.
+- **Calibration.** Goals per game were 3.5 and are now about 2.5. Player population drifted +26% and is now about +5%. Free agents never left the game and now drop out. Clubs only ever gained money, so placeholder operating costs were added.
+- **Runaway debt.** A relegated club reached £140m of debt because renewals kept top-flight wages. Renewals now use the club's current division rate and respect the wage budget. A debt check is now part of the plausibility suite.
+
+### Known limits and next tuning items
+
+- **Ability creep.** The average best-XI ability rises slowly: +1.0 in tier 1 and +1.6 in tier 3 over 20 seasons. Development and decline need rebalancing; add a drift limit to the plausibility checks.
+- **Clubs rarely get into financial trouble.** The board and finance game in S1b needs more pressure: a real staff wage bill, transfer spending, construction costs.
+- **Placeholders.**
+  - The operating-cost line (22% of revenue) stands in for staff wages until staff are modelled in S1b.
+  - Managers are fixed. AI sacking and hiring arrive in S1b.
+- **No home/away streak check.** The fixture generator does not yet guarantee "no more than 2 consecutive home or away games", and no test checks it.
+- **No save files yet.** Finished seasons' fixtures and events are dropped from memory at the new season. Season summaries are kept. Cold storage arrives with SQLite in S2.
+
+## Next slice
+
+S2 (SQLite persistence, atomic saves, recovery, command journal, replay), alongside S1b (staff, delegation, board, career). Both build on the ledger and world hash proven here.
