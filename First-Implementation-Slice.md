@@ -130,3 +130,5 @@ Verified on the development machine: Ryzen 7 5700X, 64 GB, Windows 11, .NET SDK 
 ## Next slice
 
 S2 (SQLite persistence, atomic saves, recovery, command journal, replay), alongside S1b (staff, delegation, board, career). Both build on the ledger and world hash proven here.
+
+S1b is done: see [[Slice S1b: Club Control|Slice-S1b-Club-Control]]. It replaced the operating-cost placeholder with real staff wages plus running costs, and added AI manager sacking and hiring.

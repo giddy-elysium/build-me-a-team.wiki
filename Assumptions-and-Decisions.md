@@ -73,6 +73,18 @@ The first release ships one nation with three divisions, but the game must grow 
 5. **Virtualised UI grids everywhere.** Player search has to cope with 300k rows.
 6. **Benchmarks include a large-world scenario** (see [[Architecture and Database|Architecture-and-Database]]), so a regression appears early.
 
+## Decisions made in S1b
+
+| Decision | Choice | Why |
+|---|---|---|
+| Wage pricing | Market wage is priced against the **division's measured level** (average best-XI ability, measured each pre-season), not a fixed level per tier | Wages grow with the cube of ability, so a fixed level turned ability drift into runaway wage inflation |
+| Wage budget | Covers players, key staff and the manager | One budget for the board to judge and the player to spend |
+| Inherited overspend | The board judges wage spend against the larger of the budget and the wage bill at appointment | "Honest board": a new manager isn't sacked for a predecessor's contracts |
+| Mathematical failure | A position objective fails only when at least N other clubs already have more points than the club's maximum | No premature rule-2 dismissals |
+| Candidate scoring | Reputation fit peaks at the club's level; AI managers don't step far down; no re-hire by a board within two years of sacking | Keeps the jobs market believable and gives the player a chance |
+| Delegated selection | AI clubs and the player's assistant use the same selection code; the assistant's quality sets how much fitness counts | Delegation quality matters, and there is only one place to tune it |
+| Player's inbox only | Inbox items and department logs exist only for the player's club; AI clubs run the same rules silently | Keeps memory flat at large-world scale |
+
 ## Flagged before implementing
 
 These are the expensive-to-reverse decisions above: language, in-memory/SQLite split, ID scheme, determinism contract, daily tick, and operation ledger. They are adopted for slice 1. Any change after M1 needs a save-migration plan.

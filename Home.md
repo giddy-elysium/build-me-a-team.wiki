@@ -15,6 +15,7 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 3. [[Architecture and Database|Architecture-and-Database]]: module boundaries, calendar, match events, persistence, idempotency, bug reproduction, save compatibility, schema, performance targets.
 4. [[Milestones and Acceptance Criteria|Milestones-and-Acceptance-Criteria]]: dependency graph, milestones, and Given/When/Then criteria.
 5. [[First Implementation Slice|First-Implementation-Slice]]: scope, expected behaviour, Windows verification and results.
+6. [[Slice S1b: Club Control|Slice-S1b-Club-Control]]: staff, delegation, inbox, board and career: rules, results and known limits.
 
 [[Assumptions and Decisions|Assumptions-and-Decisions]] covers the football, UX and technology assumptions, and which decisions are expensive to reverse.
 
@@ -24,4 +25,6 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 |---|---|
 | Design | Drafted |
 | S1: core simulation slice (headless) | Done: 24/24 tests and 20-season benchmark pass ([[results|First-Implementation-Slice]]), branch `feature/s1-core-simulation` |
-| S1b / S1c / S2 / S3 | Not started |
+| S1b: club control (staff, delegation, board, career) | Done: 53/53 tests and 20-season benchmark pass ([[results|Slice-S1b-Club-Control]]), branch `feature/s1b-club-control` |
+| Repository foundations (CI, linting, changelog, contributing) | Done, branch `feature/repo-foundations` |
+| S1c / S2 / S3 | Not started |
