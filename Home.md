@@ -27,4 +27,5 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 | S1: core simulation slice (headless) | Done: 24/24 tests and 20-season benchmark pass ([[results|First-Implementation-Slice]]), branch `feature/s1-core-simulation` |
 | S1b: club control (staff, delegation, board, career) | Done: 53/53 tests and 20-season benchmark pass ([[results|Slice-S1b-Club-Control]]), branch `feature/s1b-club-control` |
 | Repository foundations (CI, linting, changelog, contributing) | Done, branch `feature/repo-foundations` |
-| S1c / S2 / S3 | Not started |
+| S1c: market and stadium (transfers, loans, scouting, stand expansion) | Done: 72/72 tests and 20-season benchmark pass ([[results|Slice-S1c-Market-and-Stadium]]), branch `feature/s1c-market-and-stadium` |
+| S2 / S3 | Not started |
