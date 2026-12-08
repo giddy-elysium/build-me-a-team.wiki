@@ -114,12 +114,12 @@ Effects:
 
 - **Hot state in memory**: the `World` aggregate. Entities sit in ID-indexed lists.
 - **Save** writes the whole hot state, plus any cold data not yet persisted, to a **new SQLite file** in one transaction:
-  1. Write `slot.db.tmp` (journal mode `OFF` + single transaction, so it is fast).
-  2. `PRAGMA integrity_check`, then read back the `save_meta` row and compare `world_hash`.
-  3. Flush to disk, then `File.Replace(tmp, slot.db, slot.db.bak)`. This is an atomic rename on NTFS, and it keeps the previous copy.
+  1. Write `slot.db.tmp` (journal mode `OFF` + single transaction, so it is fast; `synchronous=FULL`, so the commit returns once the file is on disk).
+  2. `PRAGMA integrity_check`, then load the world back from the file and compare its world hash with the one in memory. Both run on the connection that wrote the file: reopening a just-written file costs hundreds of milliseconds on Windows.
+  3. `File.Replace(tmp, slot.db, slot.db.bak)`. This is an atomic rename on NTFS, and it keeps the previous copy.
 - **Interrupted save** (power loss or crash at any step):
   - the old `slot.db` is intact, or `slot.db.bak` exists
-  - on startup, a stray `*.tmp` is deleted, and a missing `slot.db` with an existing `.bak` is restored
+  - on startup, a stray `*.tmp` is deleted, and a missing or unreadable `slot.db` with a readable `.bak` is restored (an unreadable file is kept as `.damaged`)
   - the save list marks recovered slots
 - **Autosave**: rotating slots `autosave-1..3`, written at configurable intervals (default weekly and before every match the player watches). The UI stays responsive because saving happens on a background thread, using a **snapshot copy** of the hot state taken between days.
 - **Load**: read the hot tables into the `World`. Cold tables stay on disk and are queried lazily by history screens.
@@ -194,6 +194,7 @@ season(id PK, competition_id FK, year, status)            -- status: scheduled/a
 season_entry(season_id FK, club_id FK, final_pos, P, W, D, L, GF, GA, pts, PRIMARY KEY(season_id, club_id))
 fixture(id PK, season_id FK, round, date, home_id FK, away_id FK,
         home_goals NULL, away_goals NULL, attendance NULL, status)
+-- S2: match events are a binary column fixture.events (sheets, events, final fitness), not rows; see Slice S2
 match_event(fixture_id FK, seq, minute, second, kind, club_id, person_id NULL,
             other_id NULL, xg, detail, PRIMARY KEY(fixture_id, seq))   -- cold after season ends
 
@@ -215,6 +216,7 @@ contract(id PK, person_id FK, club_id FK, kind, role, start_date, end_date, week
 transfer(id PK, person_id FK, from_club FK NULL, to_club FK, date, fee, kind)  -- kind: permanent/loan/free
 loan(id PK, transfer_id FK, end_date, wage_share)
 
+-- S2: stored as finance_chunk(first_ord PK, year, count, data BLOB), one binary chunk per calendar year; see Slice S2
 finance_txn(id PK, club_id FK, date, category, amount, op_key NULL)
                                                   -- op_key links to ledger; UNIQUE(club_id, op_key, category)
 
@@ -229,7 +231,9 @@ inbox_item(id PK, date, category, title, body, needs_action, resolved)
 scout_report(id PK, scout_id FK, player_id FK, date, est_ca, est_pa, confidence)
 ```
 
-Indexes cover `fixture(season_id, date)`, `contract(club_id, status)`, `contract(person_id)`, `finance_txn(club_id, date)` and `match_event(fixture_id)`.
+Indexes cover `fixture(season_id, date)`, `contract(club_id, status)`, `contract(person_id)`, `finance_chunk(year)` and `transfer(player_id)`.
+
+The tables as built in schema v1 are in `src/Clubhouse.Data/SaveSchema.cs`; [[Slice S2|Slice-S2-Persistence]] lists where they differ from this model and why.
 
 ## Performance targets
 

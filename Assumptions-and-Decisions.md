@@ -85,6 +85,17 @@ The first release ships one nation with three divisions, but the game must grow 
 | Delegated selection | AI clubs and the player's assistant use the same selection code; the assistant's quality sets how much fitness counts | Delegation quality matters, and there is only one place to tune it |
 | Player's inbox only | Inbox items and department logs exist only for the player's club; AI clubs run the same rules silently | Keeps memory flat at large-world scale |
 
+## Decisions made in S2
+
+| Decision | Choice | Why |
+|---|---|---|
+| Save contents | A save is a full copy of `World`. Random numbers are derived from the seed and a purpose, so there is no generator state to save | One place holds all state; nothing hidden can be lost |
+| History as binary chunks | Match events (one value per fixture) and the finance ledger (one value per calendar year) are compact binary columns, each starting with a format version | As rows they were 80% of a 20-season save and most of its write time; the game always reads them whole |
+| Verification | Every save is loaded back from the new file and its world hash compared before the swap. The hash covers every saved value | A mapping mistake can't silently corrupt a career |
+| Player commands | Everything the player does is a `GameCommand` run by `GameSession` and recorded in a JSON-lines journal per save. Command names are part of the format | Same save + same journal = same world, so bug reports are reproducible |
+| Journal per save | Saving starts a new journal; loading a save again starts its journal afresh | The journal always describes the latest play from that save |
+| Schema changes before release | Save schema v1 can still change in place until the first release; after it, every change needs a version and a migration | No released saves exist yet |
+
 ## Flagged before implementing
 
 These are the expensive-to-reverse decisions above: language, in-memory/SQLite split, ID scheme, determinism contract, daily tick, and operation ledger. They are adopted for slice 1. Any change after M1 needs a save-migration plan.
