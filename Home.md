@@ -16,6 +16,8 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 4. [[Milestones and Acceptance Criteria|Milestones-and-Acceptance-Criteria]]: dependency graph, milestones, and Given/When/Then criteria.
 5. [[First Implementation Slice|First-Implementation-Slice]]: scope, expected behaviour, Windows verification and results.
 6. [[Slice S1b: Club Control|Slice-S1b-Club-Control]]: staff, delegation, inbox, board and career: rules, results and known limits.
+7. [[Slice S1c: Market and Stadium|Slice-S1c-Market-and-Stadium]]: transfers, loans, scouting accuracy and stand expansions.
+8. [[Slice S2: Persistence|Slice-S2-Persistence]]: saves, autosaves, crash recovery, careers, command journal and replay.
 
 [[Assumptions and Decisions|Assumptions-and-Decisions]] covers the football, UX and technology assumptions, and which decisions are expensive to reverse.
 
@@ -24,8 +26,9 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 | Milestone | State |
 |---|---|
 | Design | Drafted |
-| S1: core simulation slice (headless) | Done: 24/24 tests and 20-season benchmark pass ([[results|First-Implementation-Slice]]), branch `feature/s1-core-simulation` |
-| S1b: club control (staff, delegation, board, career) | Done: 53/53 tests and 20-season benchmark pass ([[results|Slice-S1b-Club-Control]]), branch `feature/s1b-club-control` |
-| Repository foundations (CI, linting, changelog, contributing) | Done, branch `feature/repo-foundations` |
-| S1c: market and stadium (transfers, loans, scouting, stand expansion) | Done: 72/72 tests and 20-season benchmark pass ([[results|Slice-S1c-Market-and-Stadium]]), branch `feature/s1c-market-and-stadium` |
-| S2 / S3 | Not started |
+| S1: core simulation slice (headless) | Done: 24/24 tests and 20-season benchmark pass ([[results|First-Implementation-Slice]]), merged (#1) |
+| S1b: club control (staff, delegation, board, career) | Done: 53/53 tests and 20-season benchmark pass ([[results|Slice-S1b-Club-Control]]), merged (#3) |
+| Repository foundations (CI, linting, changelog, contributing) | Done, merged (#2) |
+| S1c: market and stadium (transfers, loans, scouting, stand expansion) | Done: 72/72 tests and 20-season benchmark pass ([[results|Slice-S1c-Market-and-Stadium]]), merged (#10) |
+| S2: persistence (saves, recovery, careers, command journal, replay) | In progress ([[design|Slice-S2-Persistence]]), branch `feature/s2-persistence` |
+| S3: desktop shell | Not started |
