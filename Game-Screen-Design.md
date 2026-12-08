@@ -2,7 +2,7 @@
 
 The options considered for the in-game screen (after **Start career**), what was decided, and why. The mockups live on the design canvas: [Clubhouse game screen layout ideas](https://claude.ai/artifact/UGavWDwwX2NoiwrMgd3sjW). This page keeps the options and reasons so they survive any change to the canvas.
 
-**Status:** all decided (8 December 2026): the mix layout, Map 1 navigation with scouting, transfers and loans together, Line icons, area colours and club kit colours. The design system is next, then S3b builds on it.
+**Status:** all decided (8 December 2026): the mix layout, Map 1 navigation with scouting, transfers and loans together, Line icons, area colours and club kit colours. The design system is written ([PR #14](https://github.com/giddy-elysium/build-me-a-team/pull/14)); next the shell is rebuilt to the mix, then S3b builds on it.
 
 ## Why this came first
 
@@ -93,7 +93,7 @@ Area colours appear only on icon tiles and page headers. **Club kit colours are 
 
 ## The look used in the mockups
 
-These are placeholders until the design system is written:
+The design system now defines these, with exact tokens, in [`docs/design-system`](https://github.com/giddy-elysium/build-me-a-team/tree/main/docs/design-system) (the brand book is its README). In summary:
 
 - **Colours:** pitch green `#0E2A1F` (sidebar and bars), green `#1F6B4A` (primary), amber `#F2A93B` and `#B45309` (needs you only), paper `#F4F5F1` (background).
 - **Type:** Inter for body text, Space Grotesk for headings.
@@ -102,6 +102,6 @@ These are placeholders until the design system is written:
 ## Next steps
 
 1. ~~Pick the navigation map, icon style and area colours~~ (done).
-2. Write the design system (colours, type, spacing, icons, components) on the canvas.
-3. Build it into the app as Avalonia styles and resources, and rebuild the S3a shell to the mix.
+2. ~~Write the design system (colours, type, spacing, icons, components) and build it into the app as Avalonia styles and resources~~ ([PR #14](https://github.com/giddy-elysium/build-me-a-team/pull/14)).
+3. Rebuild the S3a shell to the mix.
 4. S3b screens on top.
