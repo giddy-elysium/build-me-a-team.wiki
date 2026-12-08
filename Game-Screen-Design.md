@@ -2,7 +2,7 @@
 
 The options considered for the in-game screen (after **Start career**), what was decided, and why. The mockups live on the design canvas: [Clubhouse game screen layout ideas](https://claude.ai/artifact/UGavWDwwX2NoiwrMgd3sjW). This page keeps the options and reasons so they survive any change to the canvas.
 
-**Status:** layout decided (the mix). Icon style, navigation map and area colours still open. The design system is next, then S3b builds on it.
+**Status:** all decided (8 December 2026): the mix layout, Map 1 navigation with scouting, transfers and loans together, Line icons, area colours and club kit colours. The design system is next, then S3b builds on it.
 
 ## Why this came first
 
@@ -34,7 +34,7 @@ The S3a window works, but it was laid out as a first pass: a green header, a pla
 - Back and Forward work like a browser.
 - Keyboard: Space continues, Ctrl+S saves, `/` searches, Alt+← → goes back and forward, 1–9 jump to sidebar pages.
 
-## Navigation map options (open)
+## Navigation map options (decided)
 
 All four keep the same pages; they differ in how the sidebar groups them.
 
@@ -45,9 +45,19 @@ All four keep the same pages; they differ in how the sidebar groups them.
 | 3. By how often you visit | Every day · Every match · Every window · Every month · Now and then | Most-used pages always on top; Contracts gets a page in windows | Time-based names scan less well; some pages fit two groups |
 | 4. The mix, every level | Shows the six levels: top bar, groups, page, sub-tabs, content, detail panel | The spec for building the shell, whichever grouping wins | Not a grouping by itself |
 
-**Recommendation:** Map 1 for the labels, borrowing Map 2's idea of putting Scouting, Transfers and Loans together. Decide before the design system is written.
+**Decision:** Map 1's labels, with Map 2's idea of putting Scouting, Transfers and Loans together:
 
-## Iconography options (open)
+| Group | Pages |
+|---|---|
+| Today | Home · Inbox · Calendar |
+| Team | Squad · Tactics · Staff |
+| Club | Scouting · Transfers · Loans · Finances · Stadium · Board |
+| Competition | Tables · Fixtures · Match centre |
+| You | Career and jobs · Saves |
+
+Why: literal labels that are easy to scan (Map 1), and finding, buying and loaning players in one place, as they are used together (Map 2).
+
+## Iconography options (decided)
 
 | Style | Description | Best for |
 |---|---|---|
@@ -67,9 +77,9 @@ In-game icons are separate and needed whatever the style:
 
 Colour carries meaning in these icons, so each also has a distinct shape, so it still reads for colour-blind players.
 
-**Recommendation:** Line for navigation (Bold line at small sizes), Tile only for inbox categories.
+**Decision:** Line for navigation, Bold line at small sizes, and Tile only for inbox categories. Why: Line keeps data-heavy screens calm, Bold line stays legible small, and Tile makes the inbox quick to scan.
 
-## Colour per area (open)
+## Colour per area (decided: yes)
 
 | Area | Colour | Tint |
 |---|---|---|
@@ -79,7 +89,7 @@ Colour carries meaning in these icons, so each also has a distinct shape, so it 
 | Competition | `#6B3FA0` purple | `#EFE7F8` |
 | You | `#4A554F` slate | `#ECEEEA` |
 
-Area colours appear only on icon tiles and page headers. A second option themes the top bar in the club's own kit colours. That needs kit colours added to each club in the world, which doesn't exist yet.
+Area colours appear only on icon tiles and page headers. **Club kit colours are also in:** the top bar takes the player's club colours, with text switching between white and dark to stay readable. That needs kit colours (primary and secondary) added to each club in the world. It is new saved state, so it comes with a world generator change and a save round-trip test.
 
 ## The look used in the mockups
 
@@ -91,7 +101,7 @@ These are placeholders until the design system is written:
 
 ## Next steps
 
-1. Pick the navigation map, icon style and whether to use area colours.
+1. ~~Pick the navigation map, icon style and area colours~~ (done).
 2. Write the design system (colours, type, spacing, icons, components) on the canvas.
 3. Build it into the app as Avalonia styles and resources, and rebuild the S3a shell to the mix.
 4. S3b screens on top.

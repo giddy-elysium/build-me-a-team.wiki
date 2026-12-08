@@ -35,5 +35,5 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 | S1c: market and stadium (transfers, loans, scouting, stand expansion) | Done: 72/72 tests and 20-season benchmark pass ([[results|Slice-S1c-Market-and-Stadium]]), merged (#10) |
 | S2: persistence (saves, recovery, careers, command journal, replay) | Done: 130/130 tests and 20-season benchmark pass ([[results|Slice-S2-Persistence]]), merged (#11) |
 | S3a: desktop shell (start screen, inbox, Continue, squad, tables, saves) | Done, merged (#13) ([[results|Slice-S3a-Desktop-Shell]]) |
-| Game screen design (layout, navigation, icons, design system) | Layout decided: the mix ([[options and decisions|Game-Screen-Design]]); navigation map and icon style open |
+| Game screen design (layout, navigation, icons, design system) | Decided: the mix, Map 1 navigation, Line icons, area and kit colours ([[options and decisions|Game-Screen-Design]]). Next: design system |
 | S3b / S3c: club screens; live match and background saving | Not started |

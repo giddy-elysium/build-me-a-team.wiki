@@ -103,7 +103,9 @@ The first release ships one nation with three divisions, but the game must grow 
 | Shell layout | **The mix**: A's grouped sidebar and Home dashboard, B's sub-tabs and detail panel, C's week strip and a Continue that says what it will stop for ([[options|Game-Screen-Design]]) | Scales to every planned screen, keeps time visible, and keeps every page within three clicks |
 | Order of work | Layout, then a design system, then the S3a shell rebuilt to it, then S3b screens | S3b adds about a dozen screens; each should slot into a frame that already exists |
 | "Needs you" colour | Amber is reserved for things waiting on the player | One signal the player learns once |
-| Still open | Navigation grouping (Map 1–3), icon style, colour per area, club kit colours | To decide before the design system is written |
+| Navigation | Map 1 groups (Today, Team, Club, Competition, You), with Scouting, Transfers and Loans together under Club | Literal labels; the market pages are used together |
+| Icons | Line for navigation, Bold line at small sizes, Tile for inbox categories | Calm data screens, legible small, fast inbox scanning |
+| Colour | A colour per area on icon tiles and page headers; the top bar in the club's kit colours (kit colours to be added to the world) | Areas are recognisable at a glance; your club feels like yours |
 
 ## Flagged before implementing
 
