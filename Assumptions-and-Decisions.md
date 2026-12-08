@@ -41,7 +41,7 @@ This file records the assumptions behind the design and lists which decisions ar
 | Calendar granularity | **One-day tick**. Matches are simulated minute by minute inside a day | **High** |
 | Idempotent scheduled operations | Every money or world-changing batch job is keyed by `(operation kind, date, scope)` and recorded in a ledger | **High.** Required for safe rollover |
 | Save format | One SQLite file per save slot, written to `*.tmp` and swapped in atomically, with schema versioned in `PRAGMA user_version` | **Medium** |
-| Desktop UI framework | **Avalonia 11**, MVVM with CommunityToolkit.Mvvm. ViewModels have no UI-framework types | **Low–Medium.** Only views would change |
+| Desktop UI framework | **Avalonia 12** (11 when planned; 12 was current when S3 started), MVVM with CommunityToolkit.Mvvm. ViewModels live in their own library with no UI-framework types | **Low–Medium.** Only views would change |
 | Data access | `Microsoft.Data.Sqlite` with hand-written SQL, no ORM | **Low** |
 | Tests | xUnit. Acceptance tests run against the headless core | **Low** |
 
