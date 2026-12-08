@@ -30,5 +30,5 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 | S1b: club control (staff, delegation, board, career) | Done: 53/53 tests and 20-season benchmark pass ([[results|Slice-S1b-Club-Control]]), merged (#3) |
 | Repository foundations (CI, linting, changelog, contributing) | Done, merged (#2) |
 | S1c: market and stadium (transfers, loans, scouting, stand expansion) | Done: 72/72 tests and 20-season benchmark pass ([[results|Slice-S1c-Market-and-Stadium]]), merged (#10) |
-| S2: persistence (saves, recovery, careers, command journal, replay) | Done: 130/130 tests and 20-season benchmark pass ([[results|Slice-S2-Persistence]]), branch `feature/s2-persistence` (in review) |
+| S2: persistence (saves, recovery, careers, command journal, replay) | Done: 130/130 tests and 20-season benchmark pass ([[results|Slice-S2-Persistence]]), merged (#11) |
 | S3: desktop shell | Not started |

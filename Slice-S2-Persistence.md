@@ -2,7 +2,7 @@
 
 S2 makes a career survive closing the game. It adds SQLite saves, autosaves, crash recovery, several careers side by side, and a log of the player's commands that can be replayed to reproduce a bug. It builds on S1, S1b and S1c. The acceptance criteria are AC-24 to AC-27 in [[Milestones and Acceptance Criteria|Milestones-and-Acceptance-Criteria]], and AC-03's "rollover → save → load → rollover" case.
 
-**Status:** done on branch `feature/s2-persistence`, in review.
+**Status:** done, merged in #11.
 
 ## Scope
 
