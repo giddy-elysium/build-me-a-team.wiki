@@ -7,6 +7,7 @@ S1 Core sim slice (headless) ──► S2 Persistence & recovery ──► S3 De
         │                                │                            │
         └──► S1b Staff/delegation/board ─┴──► S1c Transfers/stadium ──┘
 M1 ──► M2 Department depth ──► M3 Scale foundations ──► M4 Competitions ──► M5 Multi-nation world
+         └──► M6 Grounds and footprint (proposed)
 ```
 
 | Milestone | Contents | Depends on |
@@ -20,6 +21,7 @@ M1 ──► M2 Department depth ──► M3 Scale foundations ──► M4 Com
 | **M2 – Department depth** | Academy (youth intake quality from facilities and staff, youth contracts), scouting assignments and knowledge, medical (injury types, rehab risk choices), commercial (ticket pricing, sponsors), training plans, contract clauses, transfer instalments, board meetings and negotiation | M1 |
 | **M3 – Scale foundations** | Incremental saves, cold history archival, Light/Dormant detail levels, compact storage, virtualised 300k-row player search, large-world benchmark | M1 |
 | **M4 – Competitions** | Domestic cup (draws, replays/penalties), promotion play-offs, non-league feeder tier, extra time and penalties in the engine | M1 |
+| **M6 – Grounds and footprint** (proposed) | Stadium corners (NE, SE, SW, NW), tiers and roofs; land bought one grid plot at a time; facilities (training pitch, academy, club shop, hotel, car park, fan zone, railway station with the council) with a decision matrix; AI clubs build too. See [[Club Grounds and Footprint|Club-Grounds-and-Footprint]] | M2 |
 | **M5 – Multi-nation world** | Multiple nations, international transfers, work permits, continental competitions, custom database import with validator | M3, M4 |
 
 ## Acceptance criteria (Given / When / Then)

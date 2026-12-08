@@ -107,6 +107,7 @@ If sacked, the player becomes **unemployed but still in the world**:
 
 - A four-stand screen with selectable stand icons (N, E, S, W).
 - Each stand shows capacity, condition (%), construction status (none / under construction / closed) and closure reason.
+- Later (proposed M6): corners, tiers, roofs, land and facilities around the ground. See [[Club Grounds and Footprint|Club-Grounds-and-Footprint]].
 - A playable upgrade in M1: **Expand stand**. It has a cost and a duration in days, and the stand is partly or fully closed during the work (capacity reduced). On completion capacity increases and matchday income follows.
 - The board must approve projects above the player's authority limit.
 

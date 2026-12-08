@@ -96,6 +96,15 @@ The first release ships one nation with three divisions, but the game must grow 
 | Journal per save | Saving starts a new journal; loading a save again starts its journal afresh | The journal always describes the latest play from that save |
 | Schema changes before release | Save schema v1 can still change in place until the first release; after it, every change needs a version and a migration | No released saves exist yet |
 
+## Decisions made for the game screen
+
+| Decision | Choice | Why |
+|---|---|---|
+| Shell layout | **The mix**: A's grouped sidebar and Home dashboard, B's sub-tabs and detail panel, C's week strip and a Continue that says what it will stop for ([[options|Game-Screen-Design]]) | Scales to every planned screen, keeps time visible, and keeps every page within three clicks |
+| Order of work | Layout, then a design system, then the S3a shell rebuilt to it, then S3b screens | S3b adds about a dozen screens; each should slot into a frame that already exists |
+| "Needs you" colour | Amber is reserved for things waiting on the player | One signal the player learns once |
+| Still open | Navigation grouping (Map 1–3), icon style, colour per area, club kit colours | To decide before the design system is written |
+
 ## Flagged before implementing
 
 These are the expensive-to-reverse decisions above: language, in-memory/SQLite split, ID scheme, determinism contract, daily tick, and operation ledger. They are adopted for slice 1. Any change after M1 needs a save-migration plan.
