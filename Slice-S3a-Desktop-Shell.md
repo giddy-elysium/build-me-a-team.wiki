@@ -8,7 +8,7 @@ S3a is the first playable window. You can start or load a career, read and answe
 | S3b | Club screens: tactics and line-up, staff, delegation, transfers and loans, stadium, board, jobs, finances |
 | S3c | Live match commentary with substitutions and tactic changes; saving from a snapshot on a background thread |
 
-**Status:** in progress on branch `feature/s3a-desktop-shell`.
+**Status:** in review in [#13](https://github.com/giddy-elysium/build-me-a-team/pull/13).
 
 ## Scope
 
@@ -57,3 +57,23 @@ There are no new AC IDs; S3a puts the M1 checklist's first items in front of the
 | The start screen marks recovered and unreadable saves | View-model test |
 | Every view loads and binds without errors | Headless test per view |
 | Marking an item read replays the same | Journal round trip for `MarkRead` |
+
+## Results
+
+All the checks above pass in [#13](https://github.com/giddy-elysium/build-me-a-team/pull/13):
+
+| Check | Result |
+|---|---|
+| Career round trip through the view-models | Start, Continue to a decision, open it, approve, save, load: the same world hash. Replaying the journal from the start save gives the same hash too |
+| Continue off the UI thread | `ContinueCommand` returns to the caller at once. The worker posts a date update for every day, and the screens refresh when it stops |
+| Damaged saves on the start screen | Recovered saves carry a warning and can be loaded; unreadable saves are marked and Load is disabled |
+| Views load and bind | The headless test drives the real window through the start screen, shell, inbox, squad and tables with no binding warnings |
+| MarkRead replays | It is in `SessionTests.AllCommands`, and the round-trip test replays a journal containing it |
+
+Coverage now includes `Clubhouse.App`: 87.5% of its lines and 66.5% of its branches are covered. Overall coverage is 97.0% of lines and 89.0% of branches.
+
+Decisions made while building:
+
+- **The screens refresh before they are re-enabled.** A command's results are on screen before anything can be clicked.
+- **The inbox detail is a template on the selected item.** Nothing binds through an empty selection, so nothing is logged.
+

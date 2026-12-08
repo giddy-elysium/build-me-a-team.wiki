@@ -32,5 +32,5 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 | Repository foundations (CI, linting, changelog, contributing) | Done, merged (#2) |
 | S1c: market and stadium (transfers, loans, scouting, stand expansion) | Done: 72/72 tests and 20-season benchmark pass ([[results|Slice-S1c-Market-and-Stadium]]), merged (#10) |
 | S2: persistence (saves, recovery, careers, command journal, replay) | Done: 130/130 tests and 20-season benchmark pass ([[results|Slice-S2-Persistence]]), merged (#11) |
-| S3a: desktop shell (start screen, inbox, Continue, squad, tables, saves) | In progress ([[design|Slice-S3a-Desktop-Shell]]), branch `feature/s3a-desktop-shell` |
+| S3a: desktop shell (start screen, inbox, Continue, squad, tables, saves) | In review in [#13](https://github.com/giddy-elysium/build-me-a-team/pull/13) ([[design|Slice-S3a-Desktop-Shell]]) |
 | S3b / S3c: club screens; live match and background saving | Not started |
