@@ -23,6 +23,17 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 10. [[Game Screen Design|Game-Screen-Design]]: layout, navigation and icon options for the game screen, what was decided and why.
 13. [[Club Grounds and Footprint|Club-Grounds-and-Footprint]]: later idea: stands with corners and tiers, buying land plot by plot, and facilities with a decision matrix.
 
+## Plans for the milestones
+
+In order of dependency (M6 needs only M2, so it can come before M5):
+
+1. [[M1: First playable release|Plan-M1-First-Playable]]: balance for a whole career, missing views, the first release and its save format.
+2. [[M2: Department depth|Plan-M2-Department-Depth]]: training, academy, scouting, medical, commercial, contracts and transfers, board meetings.
+3. [[M3: Scale foundations|Plan-M3-Scale-Foundations]]: large-world benchmark, detail levels, cold history, incremental saves, fast search.
+4. [[M4: Competitions|Plan-M4-Competitions]]: extra time and penalties, a domestic cup, play-offs, a non-league feeder.
+5. [[M6: Grounds and footprint|Plan-M6-Grounds-and-Footprint]]: stadium corners, tiers and roofs, land, facilities and a decision matrix.
+6. [[M5: Multi-nation world|Plan-M5-Multi-Nation-World]]: nations, international transfers, continental competitions, importing a database.
+
 [[Assumptions and Decisions|Assumptions-and-Decisions]] covers the football, UX and technology assumptions, and which decisions are expensive to reverse.
 
 ## Status
@@ -39,3 +50,4 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 | Game screen design (layout, navigation, icons, design system) | Decided: the mix, Map 1 navigation, Line icons, area and kit colours ([[options and decisions|Game-Screen-Design]]). Design system in [PR #14](https://github.com/giddy-elysium/build-me-a-team/pull/14); shell rebuilt in [PR #15](https://github.com/giddy-elysium/build-me-a-team/pull/15) |
 | S3b: club screens (tactics, staff, scouting, transfers, loans, finances, stadium, board, career) | Done, merged (#19) ([[details|Slice-S3b-Club-Screens]]) |
 | S3c: live match and background saving | In review ([[details|Slice-S3c-Match-Centre]]) |
+| M1 to M6 | Planned ([[M1|Plan-M1-First-Playable]], [[M2|Plan-M2-Department-Depth]], [[M3|Plan-M3-Scale-Foundations]], [[M4|Plan-M4-Competitions]], [[M5|Plan-M5-Multi-Nation-World]], [[M6|Plan-M6-Grounds-and-Footprint]]) |
