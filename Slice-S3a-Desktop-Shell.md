@@ -5,7 +5,7 @@ S3a is the first playable window. You can start or load a career, read and answe
 | Part | Contents |
 |---|---|
 | **S3a (this page)** | The app, the start screen (new career, load a save), the shell with navigation and Continue, inbox with decisions, squad, league tables and fixtures, manual saves and autosaves |
-| S3b | Club screens: tactics and line-up, staff, delegation, transfers and loans, stadium, board, jobs, finances |
+| [[S3b|Slice-S3b-Club-Screens]] | Club screens: tactics and line-up, staff, delegation, transfers and loans, stadium, board, jobs, finances |
 | S3c | Live match commentary with substitutions and tactic changes; saving from a snapshot on a background thread |
 
 **Status:** merged in [#13](https://github.com/giddy-elysium/build-me-a-team/pull/13). The shell was then rebuilt to the decided design in [#15](https://github.com/giddy-elysium/build-me-a-team/pull/15): see [[Game Screen Design|Game-Screen-Design]].

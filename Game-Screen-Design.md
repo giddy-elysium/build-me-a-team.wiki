@@ -2,7 +2,7 @@
 
 The options considered for the in-game screen (after **Start career**), what was decided, and why. The mockups live on the design canvas: [Clubhouse game screen layout ideas](https://claude.ai/artifact/UGavWDwwX2NoiwrMgd3sjW). This page keeps the options and reasons so they survive any change to the canvas.
 
-**Status:** all decided (8 December 2026): the mix layout, Map 1 navigation with scouting, transfers and loans together, Line icons, area colours and club kit colours. The design system is written ([PR #14](https://github.com/giddy-elysium/build-me-a-team/pull/14)) and the shell is rebuilt to the mix ([PR #15](https://github.com/giddy-elysium/build-me-a-team/pull/15)). S3b builds its screens on it.
+**Status:** all decided (8 December 2026): the mix layout, Map 1 navigation with scouting, transfers and loans together, Line icons, area colours and club kit colours. The design system is written ([PR #14](https://github.com/giddy-elysium/build-me-a-team/pull/14)) and the shell is rebuilt to the mix ([PR #15](https://github.com/giddy-elysium/build-me-a-team/pull/15)). S3b builds its screens on it ([[Slice S3b: Club Screens|Slice-S3b-Club-Screens]]).
 
 ## Why this came first
 
@@ -104,7 +104,7 @@ The design system now defines these, with exact tokens, in [`docs/design-system`
 1. ~~Pick the navigation map, icon style and area colours~~ (done).
 2. ~~Write the design system (colours, type, spacing, icons, components) and build it into the app as Avalonia styles and resources~~ ([PR #14](https://github.com/giddy-elysium/build-me-a-team/pull/14)).
 3. ~~Rebuild the S3a shell to the mix~~ ([PR #15](https://github.com/giddy-elysium/build-me-a-team/pull/15)).
-4. S3b screens on top.
+4. ~~S3b screens on top~~ ([[Slice S3b: Club Screens|Slice-S3b-Club-Screens]]).
 
 ## As built
 
@@ -115,11 +115,11 @@ The design system now defines these, with exact tokens, in [`docs/design-system`
 | Top bar | The club's kit colour, with white or dark text, whichever reads better (WCAG contrast). A crest with the club's initials in its trim colour. A week strip: today and the next six days, each with its most important event (a match, a deadline, a decision lapsing). Continue shows how many decisions wait on you and the next match or deadline |
 | Kit colours | New saved state: a shirt and a trim per club, from a random stream of their own (seed, club), so adding them changed nothing else. A save from before kits gets the kits its seed gives. The trim always has a contrast of at least 2.2 against the shirt |
 | Sidebar | The five groups as decided. Below 1,180 pixels wide it becomes the icon rail; labels, counts and the menu button hide. The amber count on Inbox is the number of decisions waiting |
-| Pages | Home, Inbox, Calendar, Squad, Tables, Fixtures and Saves are built. The other ten pages say what they will hold and which slice brings them |
+| Pages | Home, Inbox, Calendar, Squad, Tables, Fixtures and Saves came with the rebuild; S3b added the other nine. Only Match centre still says what it will hold (S3c) |
 | Sub-tabs | Inbox: all, needs you, unread. Squad: everyone, each position, unavailable. Tables: one per division. Fixtures: yours, the latest round, the next round. Calendar: the next eight weeks, the rest of the season |
-| Detail panels | Squad (the picked player) and Tables (the picked club). Actions arrive in them with S3b |
+| Detail panels | Squad (the picked player, with list, renew and lend), Tables (the picked club), and in S3b Scouting, Staff and Stadium, each with its actions |
 | History and keys | Back and Forward keep a browser-style history. Space continues, Ctrl+S saves, Alt+Left and Alt+Right go back and forward, 1 to 9 open the first nine pages; plain keys are ignored while typing |
-| Search | Not yet: it arrives with Scouting in S3b, where there is something to search |
+| Search | `/` anywhere opens Scouting with the cursor in its search box (S3b) |
 
 | | |
 |---|---|

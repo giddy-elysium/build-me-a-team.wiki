@@ -19,6 +19,7 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 7. [[Slice S1c: Market and Stadium|Slice-S1c-Market-and-Stadium]]: transfers, loans, scouting accuracy and stand expansions.
 8. [[Slice S2: Persistence|Slice-S2-Persistence]]: saves, autosaves, crash recovery, careers, command journal and replay.
 9. [[Slice S3a: Desktop Shell|Slice-S3a-Desktop-Shell]]: the first playable window: start or load a career, inbox, Continue, squad, tables, saves.
+10. [[Slice S3b: Club Screens|Slice-S3b-Club-Screens]]: tactics and line-up, staff, scouting, transfers, loans, finances, stadium, board, career and jobs.
 10. [[Game Screen Design|Game-Screen-Design]]: layout, navigation and icon options for the game screen, what was decided and why.
 11. [[Club Grounds and Footprint|Club-Grounds-and-Footprint]]: later idea: stands with corners and tiers, buying land plot by plot, and facilities with a decision matrix.
 
@@ -35,5 +36,6 @@ You run the whole club: first team, recruitment, staff, finances and the stadium
 | S1c: market and stadium (transfers, loans, scouting, stand expansion) | Done: 72/72 tests and 20-season benchmark pass ([[results|Slice-S1c-Market-and-Stadium]]), merged (#10) |
 | S2: persistence (saves, recovery, careers, command journal, replay) | Done: 130/130 tests and 20-season benchmark pass ([[results|Slice-S2-Persistence]]), merged (#11) |
 | S3a: desktop shell (start screen, inbox, Continue, squad, tables, saves) | Done, merged (#13) ([[results|Slice-S3a-Desktop-Shell]]) |
-| Game screen design (layout, navigation, icons, design system) | Decided: the mix, Map 1 navigation, Line icons, area and kit colours ([[options and decisions|Game-Screen-Design]]). Design system in [PR #14](https://github.com/giddy-elysium/build-me-a-team/pull/14). Next: rebuild the shell |
-| S3b / S3c: club screens; live match and background saving | Not started |
+| Game screen design (layout, navigation, icons, design system) | Decided: the mix, Map 1 navigation, Line icons, area and kit colours ([[options and decisions|Game-Screen-Design]]). Design system in [PR #14](https://github.com/giddy-elysium/build-me-a-team/pull/14); shell rebuilt in [PR #15](https://github.com/giddy-elysium/build-me-a-team/pull/15) |
+| S3b: club screens (tactics, staff, scouting, transfers, loans, finances, stadium, board, career) | In review, #19 ([[details|Slice-S3b-Club-Screens]]) |
+| S3c: live match and background saving | Not started |
