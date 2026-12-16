@@ -6,9 +6,9 @@ S3b fills in the pages of the [[game window|Game-Screen-Design]]. Every page in 
 |---|---|
 | [[S3a|Slice-S3a-Desktop-Shell]] | The app, start screen, shell, inbox, squad, tables, fixtures, saves |
 | **S3b (this page)** | Tactics and line-up, staff and delegation, scouting, transfers, loans, finances, stadium, board, career and jobs, squad actions |
-| S3c | Live match commentary with substitutions and tactic changes; saving from a snapshot on a background thread |
+| [[S3c|Slice-S3c-Match-Centre]] | Live match commentary with substitutions and tactic changes; saving from a snapshot on a background thread |
 
-**Status:** in review in [#19](https://github.com/giddy-elysium/build-me-a-team/pull/19).
+**Status:** merged in [#19](https://github.com/giddy-elysium/build-me-a-team/pull/19).
 
 ## How the screens change the game
 
@@ -66,7 +66,7 @@ The view tests visit every new page and sub-tab.
 
 ## Left for later
 
-- Match centre (S3c).
+- Match centre: done in [[S3c|Slice-S3c-Match-Centre]].
 - A player profile page, comparisons and a shortlist.
 - Contract talks with an agent; renewals are take-it-or-leave-it at the asking wage or above.
 - Sorting scouting by more than the visible columns, and saved searches.
