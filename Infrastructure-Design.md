@@ -142,7 +142,7 @@ The brief's seven phases. Each phase is several pull requests ("slices"), each p
 
 | Phase | Slices (in order) | Playable result | Size |
 |---|---|---|---|
-| **1. Navigation, overview, stadium drawing** | 1a migrations framework and catalogue loader · 1b stand sections (terrace, seated, premium, boxes, accessible) with migration from M6a stands · 1c Infrastructure group, Overview page (only figures that are real by then) · 1d `StadiumCanvas` with Now / Proposed / Building and preview before committing · 1e floodlights, screens, pitch surface, exterior | A ground you can see grow, section by section | 5 |
+| **1. Navigation, overview, stadium drawing** | 1a migrations framework, catalogue loader and the infrastructure change log (8F-1) · 1b stand sections (terrace, seated, premium, boxes, accessible) with migration from M6a stands · 1c Infrastructure group, Overview page (only figures that are real by then) · 1d `StadiumCanvas` with Now / Proposed / Building and preview before committing · 1e floodlights, screens, pitch surface, exterior · 1f player records per club and season, and founding history (8B-1, 8B-2) | A ground you can see grow, section by section, with its history recorded from day one | 6 |
 | **2. Stadium facilities, maintenance, compliance** | 2a facility catalogue for the stadium (seven categories) and the Facilities view · 2b modifiers wired into attendance, home edge, match-day income, operating costs · 2c monthly deterioration, maintenance budget, repairs, refurbishment, delegation to a head of operations · 2d compliance rules by division, warnings, grace periods, consequences (capacity cut, promotion refused, ground share) | Facilities that cost money and staff and make a difference; grounds that age | 4 |
 | **3. Estate, land, building placement** | 3a generated 50×50 map, tile deltas, lazy generation, `EstateMap` control · 3b buying land: availability, asking price, negotiation, board approval · 3c placing multi-tile buildings: rotation, adjacency, demolition, redevelopment · 3d land value model (location, neighbours, access, economy) | Buy the land around the ground and build on it | 4 |
 | **4. Training centre and academy** | 4a training facilities and the Training centre page: capacity, staffing, use, feeding development and injuries · 4b academy facilities, academy rating, recruitment reach, the academy standard, feeding intake and retention · 4c a separate training site | Training and academy investments that change player outcomes, without guarantees | 3 |
@@ -234,9 +234,11 @@ Coverage minimums stay at 90% of lines and 85% of branches.
 | Catalogue changes breaking saves. | Versioned catalogue, key aliases, golden saves. |
 | Real-world look-alikes (named contractors, real stadiums). | Everything is fictional and generated. |
 
-### Decisions for the product owner
+### Decisions (settled 16 December 2026)
 
-1. **Is the scope agreed?** About 28 slices, and Phases 1–3 come before M1's release work.
-2. **Top-down drawing first, isometric later?** Recommended: top-down, which is clearer and cheaper.
-3. **Should the migration framework move from M1c into slice 1a?** Recommended: yes.
-4. **Should AI clubs keep only an aggregate estate until opened?** Recommended: yes.
+The product owner asked for the recommendations to be taken:
+
+1. **Scope is agreed.** About 29 slices for Phases 1–7, then [[Phase 8|Heritage-and-Legacy-Design]]. Phases 1–3 come before M1's release work.
+2. **The drawing is top-down first.** Isometric is a later option on the same data.
+3. **The migration framework moves from M1c into slice 1a.**
+4. **AI clubs keep an aggregate estate** until someone opens their map.

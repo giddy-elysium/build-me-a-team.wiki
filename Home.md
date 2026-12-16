@@ -31,7 +31,7 @@ In order of dependency (M6 needs only M2, so it can come before M5):
 2. [[M2: Department depth|Plan-M2-Department-Depth]]: training, academy, scouting, medical, commercial, contracts and transfers, board meetings.
 3. [[M3: Scale foundations|Plan-M3-Scale-Foundations]]: large-world benchmark, detail levels, cold history, incremental saves, fast search.
 4. [[M4: Competitions|Plan-M4-Competitions]]: extra time and penalties, a domestic cup, play-offs, a non-league feeder.
-5. [[M6: Grounds and footprint|Plan-M6-Grounds-and-Footprint]]: stadium corners, tiers and roofs (M6a, in review), then the [[Infrastructure Design|Infrastructure-Design]]: stadium facilities, the club estate, training and academy, construction, financing and relocation, in seven phases.
+5. [[M6: Grounds and footprint|Plan-M6-Grounds-and-Footprint]]: stadium corners, tiers and roofs (M6a, in review), then the [[Infrastructure Design|Infrastructure-Design]]: stadium facilities, the club estate, training and academy, construction, financing and relocation, in seven phases, then [[Heritage and Legacy|Heritage-and-Legacy-Design]] (Phase 8): identity, naming rights, museum and legends, events and hosting, supporters, masterplans, history and legacy.
 6. [[M5: Multi-nation world|Plan-M5-Multi-Nation-World]]: nations, international transfers, continental competitions, importing a database.
 
 [[Assumptions and Decisions|Assumptions-and-Decisions]] covers the football, UX and technology assumptions, and which decisions are expensive to reverse.
