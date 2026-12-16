@@ -1,6 +1,6 @@
 # Plan: M6 Grounds and Footprint
 
-**Status:** proposed, not started. **Depends on:** [[M2|Plan-M2-Department-Depth]] (training and academy give facilities something to improve). The design is on [[Club Grounds and Footprint|Club-Grounds-and-Footprint]], with the "Ground 1" mockup on the [design canvas](https://claude.ai/artifact/UGavWDwwX2NoiwrMgd3sjW).
+**Status:** M6a in review ([PR #21](https://github.com/giddy-elysium/build-me-a-team/pull/21)). **M6b to M6e are replaced** by the seven phases on [[Infrastructure Design|Infrastructure-Design]], which widens M6 into stadium facilities, a 50×50 estate, training and academy sites, construction with contractors and planning, financing and relocation. The slices below are kept for history. **Depends on:** [[M2|Plan-M2-Department-Depth]] (training and academy give facilities something to improve). The design is on [[Club Grounds and Footprint|Club-Grounds-and-Footprint]], with the "Ground 1" mockup on the [design canvas](https://claude.ai/artifact/UGavWDwwX2NoiwrMgd3sjW).
 
 M6 grows the club beyond the pitch. You build the stadium up stand by stand, buy the land around it one plot at a time, and choose what to build there. Every project costs money and time and gives something back, so the choices are about priorities. The design page holds the rules and placeholder figures; this page splits the work into slices.
 
