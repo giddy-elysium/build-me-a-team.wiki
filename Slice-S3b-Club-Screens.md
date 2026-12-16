@@ -8,7 +8,7 @@ S3b fills in the pages of the [[game window|Game-Screen-Design]]. Every page in 
 | **S3b (this page)** | Tactics and line-up, staff and delegation, scouting, transfers, loans, finances, stadium, board, career and jobs, squad actions |
 | S3c | Live match commentary with substitutions and tactic changes; saving from a snapshot on a background thread |
 
-**Status:** in review.
+**Status:** in review in [#19](https://github.com/giddy-elysium/build-me-a-team/pull/19).
 
 ## How the screens change the game
 
