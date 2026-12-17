@@ -93,6 +93,48 @@ Following [[M3|Plan-M3-Scale-Foundations]]:
 
 Monthly ageing and money run on the aggregate.
 
+### 2.6 Ground rules (as built in slice 2d)
+
+Each division has ground rules. They are catalogue data (`groundRules` in `Content/infrastructure.json`, catalogue version 3), so a modder can change them without touching code. Each rule has:
+
+| Field | Meaning |
+|---|---|
+| `key`, `tier`, `name` | Which division it applies to, and what it is called |
+| `kind` | `capacity` (seats in built stands), `floodlights` (1 standard, 2 broadcast) or `facility` (with `facility`, a catalogue key) |
+| `value` | The minimum for clubs in the division |
+| `entry` | The minimum for promotion into the division, or 0 if promotion doesn't depend on it |
+| `consequence` | `capacityCut`, `fine` or `groundShare` |
+| `graceDays` | How long a club has to meet the rule once its ground fails it |
+
+The catalogue checks refuse a facility rule that a new ground in its division wouldn't meet, so a new world starts with every ground meeting its rules.
+
+**How it runs.**
+- **Monthly check:** on the 1st of each month every ground is checked against its division's rules. A rule the ground fails becomes a `GroundIssue` on the club, with the date it started and a deadline (`graceDays` later). A rule the ground meets again is cleared.
+- **Enforcement:** an issue is enforced when its deadline has passed and no work to fix it is under way. Work that fixes it means seats being built, floodlights, or the facility being upgraded or refurbished.
+- **Worn-out facilities:** a worn-out facility (below 40% condition) counts as one level lower.
+
+**Penalties.**
+- **Capacity cut:** each enforced safety rule cuts the crowd the ground may hold by 15%, down to half at most.
+- **Fine:** each enforced rule with this penalty costs a monthly fine of £250k, £50k or £10k by division, posted as its own finance line.
+- **Ground share:** home matches are played elsewhere. The club pays 40% of the gate in rent, gets no match-day spending, and its home advantage falls to the base 1 point.
+
+**Promotion.**
+- At the season rollover, a club in the promotion places whose ground fails one of the higher division's `entry` minimums stays down, and the next club in the table goes up instead.
+- Work under way counts towards the minimums.
+- If too few clubs qualify, the best of the rest go up anyway.
+- The player is warned on 1 March.
+
+**Clubs the computer runs** fix their own issues and the entry minimums of the division above, one piece of work at a time. Each piece must fit within a quarter of the club's money, and within the manager's authority or with the board's approval.
+
+**Pages.** The Ground rules page in the Grounds group shows each rule against the ground and the promotion minimums. The Overview recommends meeting any rule the ground misses.
+
+**Not yet:** there is no all-seated rule, because terraces can't be converted to seats yet. It belongs with section conversion.
+
+**Shipped rules.**
+- **First division:** 15,000 seats (10,000 for promotion), broadcast floodlights, undersoil heating, a broadcast compound, a media centre, accessibility, a control room, segregation, stewarding and first aid.
+- **Second division:** 7,000 seats (5,000 for promotion), floodlights (standard for promotion, broadcast to stay), frost protection, broadcasters' room, turnstiles, a control room, segregation, stewarding and first aid.
+- **Third division:** 3,000 places, floodlights, stewarding, first aid and fire safety.
+
 ---
 
 ## 3. Screens
@@ -149,6 +191,8 @@ The brief's seven phases. Each phase is several pull requests ("slices"), each p
 | **5. Construction, planning, contractors** | 5a project stages (Proposed → … → Completed, plus delayed, suspended, rejected, cancelled) replacing `FacilityProject`, with concurrent projects and site locks · 5b contractors and tendering: price, speed, reliability, quality, delays, overruns · 5c planning applications and appeals · 5d staged payments, dependencies, the Construction and planning page | Run several projects with real risk | 4 |
 | **6. Commerce, transport, financing, community** | 6a revenue models for shop, hotel, restaurant, bar, museum, conference, offices, car parks (section 6.3) · 6b transport: car parks, bus interchange, station as a council partnership, with effects on attendance and congestion · 6c financing: construction loans, interest, naming rights, sponsors, grants, joint ventures, property sales, depreciation, asset value · 6d community: centres and pitches, engagement, long-term supporter and youth effects | Buildings that pay (or don't), and ways to fund them | 4 |
 | **7. Relocation, AI, balance, performance** | 7a new-ground masterplan on a second site, finance, planning, build while playing on, inspection, move-in, old site kept, sold or redeveloped, ground sharing, supporter sentiment · 7b AI clubs' infrastructure strategies on the aggregate model · 7c balancing with the 20- and 50-season benchmarks · 7d performance: 50-season run with 100+ clubs within budget | The whole system across decades | 4 |
+
+**Progress (17 December 2026):** phases 1 and 2 are built on the `feature/infrastructure` branch, which isn't merged yet. Phase 2 ended at slice 2d, commit ce96f48.
 
 **About 28 slices in all.** That's much more than M6 was planned as. It touches M2 (training and academy depth) and M3 (detail levels), so the order needs care:
 
