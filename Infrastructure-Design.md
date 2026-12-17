@@ -176,6 +176,14 @@ A custom control (`StadiumCanvas`) that draws the ground from above using Avalon
 - **Tooltips** on every tile: owner, value, zoning, terrain.
 - **Keyboard:** every action has a keyboard path, for accessibility.
 
+### 3.3 The estate (as built in phase 3)
+
+- **3a, the map (4a8395c).** Each club has a generated 50×50 estate, rebuilt from the world seed, the club and its *setting* (City, Town, New town, Rural). Only the setting and the generator version are saved, in the `estate` table (save format 9). The ground is 10×8 in the middle, with a ring road, roads out to the edges, a street grid spaced by setting, sometimes a river or a railway, and plots of up to 4×4 squares. Each plot has a use (houses, shops, industry, open land, woodland, park), may be for sale, may be protected, and has a seller's reserve of 85–100%. The Estate page draws it with `EstateCanvas`: zoom ×1/×2/×4, drag or arrow keys to pan, click to pick, tooltips, and use, ownership and value overlays.
+- **3d, land value (ea3b940).** A square is worth a division base (£120k, £50k, £20k, £10k) × setting × use × neighbours (±8%) × nearness to the ground (up to +60% next to it) × road access (×1.15 with, ×0.8 without) × the land market. The market is a seeded seven-year wave of ±15%. The asking price is value × 1.1; the least the seller takes is asking × reserve.
+- **3b, buying land (861cc83).** Offer 100%, 95%, 90% or 85% of the asking price. Below the seller's least it's refused and the seller won't talk for 60 days. Above the manager's authority the board decides. Paid at once as a `Land` finance line; held in `land` and `land_talk` (save format 10). Command `buy-land`.
+- **3c, buildings (f0b6375).** Eight buildings in catalogue version 4 (`buildings`): club shop, car park, fan zone and bar, hotel, offices to let, training pitch, academy centre, community pitch, each with a size, cost, days, upkeep and modifier effects. Placed with a ghost on the map (green or red with the reason, R turns it, Esc cancels). It must be on owned, unprotected plots, clear of roads and other buildings; some need a road next to them, and some must be within a few squares of the ground. Building is a project (`StadiumWork.Building`) that runs alongside ground work, paid at once with board approval above authority. When it opens its effects join the facilities' modifier channels and its upkeep is paid monthly. Demolition costs a tenth of the build cost. Saved in `estate_building` (save format 11). Commands `build-on-estate` and `demolish`.
+- **Not yet:** AI clubs buying land or building (phase 7b), selling land, buildings wearing out, planning permission (phase 5c), and revenue models per building (phase 6a; for now buildings use flat modifiers).
+
 ---
 
 ## 4. Roadmap
@@ -192,7 +200,7 @@ The brief's seven phases. Each phase is several pull requests ("slices"), each p
 | **6. Commerce, transport, financing, community** | 6a revenue models for shop, hotel, restaurant, bar, museum, conference, offices, car parks (section 6.3) · 6b transport: car parks, bus interchange, station as a council partnership, with effects on attendance and congestion · 6c financing: construction loans, interest, naming rights, sponsors, grants, joint ventures, property sales, depreciation, asset value · 6d community: centres and pitches, engagement, long-term supporter and youth effects | Buildings that pay (or don't), and ways to fund them | 4 |
 | **7. Relocation, AI, balance, performance** | 7a new-ground masterplan on a second site, finance, planning, build while playing on, inspection, move-in, old site kept, sold or redeveloped, ground sharing, supporter sentiment · 7b AI clubs' infrastructure strategies on the aggregate model · 7c balancing with the 20- and 50-season benchmarks · 7d performance: 50-season run with 100+ clubs within budget | The whole system across decades | 4 |
 
-**Progress (17 December 2026):** phases 1 and 2 are built on the `feature/infrastructure` branch, which isn't merged yet. Phase 2 ended at slice 2d, commit ce96f48.
+**Progress (17 December 2026):** phases 1, 2 and 3 are built on the `feature/infrastructure` branch, which isn't merged yet. Phase 2 ended at slice 2d (ce96f48). Phase 3 was built in the order 3a, 3d, 3b, 3c (land value before buying, because buying needs a price) and ended at f0b6375; see section 3.3.
 
 **About 28 slices in all.** That's much more than M6 was planned as. It touches M2 (training and academy depth) and M3 (detail levels), so the order needs care:
 
