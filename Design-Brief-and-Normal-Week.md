@@ -4,7 +4,7 @@
 
 You run a football club: the first team, the money, the staff and the stadium. The board hires you, gives you a budget and expectations, and can sack you. When they do, the world carries on and so does your career. You look for another job in the same living world.
 
-Clubhouse is **text-first**: an inbox, tables, reports and live match commentary. Its depth comes from systems that interact, not from graphics.
+Clubhouse is **illustrated**: the ground, campuses, estate and calendar are drawn, alongside an inbox, tables, reports and live match commentary. Its depth comes from systems that interact; the pictures show those systems at work. (This replaces the original text-first brief: owner's decision, December 2026.)
 
 ## Pillars
 

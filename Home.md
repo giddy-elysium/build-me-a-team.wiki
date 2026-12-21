@@ -1,6 +1,6 @@
 # Clubhouse
 
-Clubhouse is the working title for an original, text-first, single-player football club management simulator for Windows.
+Clubhouse is the working title for an original, illustrated, single-player football club management and tycoon game for Windows.
 
 You run the whole club: first team, recruitment, staff, finances and the stadium. The board sets your budget and can sack you, and your career carries on in the same living world when it does.
 

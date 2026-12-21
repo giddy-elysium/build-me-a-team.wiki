@@ -1,6 +1,6 @@
 # Assumptions and Decisions
 
-Working title: **Clubhouse**, an original, text-first, single-player football club management simulator for Windows.
+Working title: **Clubhouse**, an original, illustrated, single-player football club management and tycoon game for Windows.
 
 This file records the assumptions behind the design and lists which decisions are cheap or expensive to reverse. When a decision changes, update this file in the same commit.
 
@@ -22,7 +22,9 @@ This file records the assumptions behind the design and lists which decisions ar
 ## User experience assumptions
 
 - The player is the **manager / director of football hybrid**. They run the club within a budget set by the board, but they do not own it.
-- **Text-first**: inbox, tables, reports, live text commentary. No 2D/3D match view, illustrations or animation in the first release.
+- **Illustrated, not text-based** (owner's decision, December 2026; this replaces the original "text-first" assumption). The ground, campuses, estate and calendar are drawn from the simulation's data, alongside clear tables and reports. Matches are still shown as live text commentary and statistics; a drawn match view is not planned yet.
+- **Football and club-building weigh the same** (owner's decision, December 2026). Infrastructure, the estate, and heritage and culture matter as much as the football.
+- **Windows only. Fictional data only** for now (owner's decisions, December 2026). See [PROJECT_VISION.md](https://github.com/giddy-elysium/build-me-a-team/blob/main/PROJECT_VISION.md) for the full list.
 - **Keyboard- and mouse-friendly** desktop layout:
   - left navigation rail, central content, right context panel
   - a single **Continue** button advances time and stops on anything that needs a decision
